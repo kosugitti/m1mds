@@ -3,7 +3,7 @@
 # check/ は書き出しに含めない
 set -euo pipefail
 work=$(mktemp -d)
-rsync -a --exclude check --exclude .git --exclude _site --exclude publish.sh --exclude README.md ./ "$work/src/"
+rsync -a --exclude check --exclude .git --exclude _site --exclude publish.sh --exclude README.md --exclude CLAUDE.md --exclude WORKLOG.md --exclude make_history.R --exclude .gitignore ./ "$work/src/"
 Rscript -e "shinylive::export('$work/src', '$work/site')"
 touch "$work/site/.nojekyll"
 cd "$work/site"

@@ -1,4 +1,4 @@
-# 先生の M1score2024.csv(2001〜2024・元は Wikipedia)と Wikipedia の 2025 年分(data/wiki2025.csv)から縦長の data/history.csv を作る(m1/ で実行)
+# 先生の M1score2024.csv(2001〜2024・元は Wikipedia)と Wikipedia の 2025 年分(data/wiki2025.csv)から縦長の data/history.csv を作る(リポジトリの最上位で実行)
 src <- "~/Library/CloudStorage/Dropbox/MobileTemp/M1analyse/M1score2024.csv"
 d <- utils::read.csv(src, na.strings = c(".", ""), check.names = FALSE, fileEncoding = "UTF-8")
 nm <- names(d)

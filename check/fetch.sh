@@ -1,12 +1,12 @@
 #!/bin/bash
-# M-1 の採点の突き合わせに使う資料を取ってくる(m1/check/ で実行)
+# M-1 の採点の突き合わせに使う資料を取ってくる(check/ で実行)
 #   wiki/     Wikipedia の各大会の記事(wikitext)
 #   official/ m-1gp.com の過去大会アーカイブ(点が文字で載っている年だけ)
 # そのあと: python3 compare.py(CSV と Wikipedia)・python3 official.py(CSV・Wikipedia・公式)
 set -e
 cd "$(dirname "$0")"
 mkdir -p wiki official
-UA="pairsim-check/0.1 (https://github.com/kosugitti/pairsim)"
+UA="m1mds-check/0.1 (https://github.com/kosugitti/m1mds)"
 api="https://ja.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&formatversion=2&redirects=1&page="
 curl -s -A "$UA" "${api}M-1%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AA" -o wiki/main.json  # 2001-2010 はここにある
 for y in 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025; do
